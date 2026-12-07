@@ -1,8 +1,8 @@
-# LifeVault
+# Mine
 
 A private, offline Android app for notes, tasks, expenses and an encrypted personal vault. All data stays on your device.
 
-**[⬇ Download LifeVault.apk](https://github.com/saadshah2033-cyber/LifeVault-App/releases/latest)** (Android 7.0+)
+**[⬇ Download Mine.apk](https://github.com/saadshah2033-cyber/LifeVault-App/releases/latest)** (Android 7.0+)
 
 ## Features
 

@@ -24,7 +24,7 @@ class BackupService {
         tables[t] = await _db.query(t);
       }
       final json = jsonEncode({
-        'app': AppConstants.appName,
+        'app': AppConstants.backupId,
         'format': format,
         'schema_version': DatabaseMigrations.latestVersion,
         'created_at': DateTime.now().toIso8601String(),
@@ -39,19 +39,19 @@ class BackupService {
   /// Validates and restores [bytes], replacing all existing data atomically.
   Future<void> restore(Uint8List bytes) async {
     if (bytes.isEmpty || bytes.length > maxBytes) {
-      throw const AppException('This file is not a valid LifeVault backup.');
+      throw const AppException('This file is not a valid Mine backup.');
     }
     final Map<String, Object?> tables;
     try {
       final data = jsonDecode(utf8.decode(bytes));
       if (data is! Map ||
-          data['app'] != AppConstants.appName ||
+          data['app'] != AppConstants.backupId ||
           data['format'] != format ||
           data['tables'] is! Map) {
         throw const FormatException();
       }
       if ((data['schema_version'] as int? ?? 0) > DatabaseMigrations.latestVersion) {
-        throw const AppException('This backup was made by a newer version of LifeVault.');
+        throw const AppException('This backup was made by a newer version of Mine.');
       }
       tables = Map<String, Object?>.from(data['tables'] as Map);
       for (final t in DatabaseMigrations.tables) {
@@ -63,7 +63,7 @@ class BackupService {
     } on AppException {
       rethrow;
     } catch (_) {
-      throw const AppException('This file is not a valid LifeVault backup.');
+      throw const AppException('This file is not a valid Mine backup.');
     }
 
     try {

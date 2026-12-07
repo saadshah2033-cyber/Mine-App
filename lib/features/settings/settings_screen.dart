@@ -75,8 +75,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _backup() => _guard(() async {
         final bytes = await AppDeps.backup.export();
         final uri = await FilePicker.saveFile(
-          dialogTitle: 'Save LifeVault backup',
-          fileName: 'lifevault-backup-${Fmt.compactDate(DateTime.now())}.json',
+          dialogTitle: 'Save Mine backup',
+          fileName: 'mine-backup-${Fmt.compactDate(DateTime.now())}.json',
           bytes: bytes,
           mimeType: 'application/json',
         );
@@ -84,7 +84,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       });
 
   Future<void> _restore() async {
-    final files = await FilePicker.pickFiles(dialogTitle: 'Choose a LifeVault backup');
+    final files = await FilePicker.pickFiles(dialogTitle: 'Choose a Mine backup');
     if (files.isEmpty || !mounted) return;
     final ok = await confirmDialog(context,
         title: 'Restore backup?',
@@ -177,7 +177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 SwitchListTile(
                   secondary: const Icon(Icons.phonelink_lock_outlined),
                   title: const Text('App lock'),
-                  subtitle: const Text('Require PIN when opening LifeVault'),
+                  subtitle: const Text('Require PIN when opening Mine'),
                   value: s.appLock && auth.hasPin,
                   onChanged: _toggleAppLock,
                 ),
@@ -234,7 +234,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _Group(children: [
                 ListTile(
                   leading: const Icon(Icons.info_outline_rounded),
-                  title: const Text('About LifeVault'),
+                  title: const Text('About Mine'),
                   onTap: () => showAboutDialog(
                     context: context,
                     applicationName: AppConstants.appName,

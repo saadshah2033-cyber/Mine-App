@@ -2,7 +2,11 @@
 class AppConstants {
   AppConstants._();
 
-  static const appName = 'LifeVault';
+  static const appName = 'Mine';
+
+  /// Identifier written into backup files. Kept as the original name so
+  /// backups made before the rename still restore.
+  static const backupId = 'LifeVault';
   static const version = '1.0.0';
 
   // Category modules (values of categories.module).

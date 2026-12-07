@@ -106,7 +106,7 @@ class _LockScreenState extends State<LockScreen> {
     final scheme = Theme.of(context).colorScheme;
     final title = switch (widget.mode) {
       LockMode.setup => 'Create your PIN',
-      LockMode.unlockApp => 'LifeVault is locked',
+      LockMode.unlockApp => 'Mine is locked',
       LockMode.unlockVault => 'Vault locked',
       LockMode.verify => 'Confirm it\'s you',
     };

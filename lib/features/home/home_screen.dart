@@ -21,7 +21,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LifeVault'),
+        title: const Text('Mine'),
         actions: [
           IconButton(
             tooltip: 'Settings',

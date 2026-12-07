@@ -180,7 +180,7 @@ class AuthenticationService extends ChangeNotifier {
   /// Returns null on success, otherwise an error message.
   Future<String?> unlockWithBiometric() async {
     if (!canUseBiometric) return 'Biometric unlock is not enabled.';
-    if (!await _biometricPrompt('Unlock LifeVault')) return 'Biometric authentication failed.';
+    if (!await _biometricPrompt('Unlock Mine')) return 'Biometric authentication failed.';
     try {
       final stored = await _secure.read(key: _dekStorageKey);
       final check = _settings.vaultCheck;

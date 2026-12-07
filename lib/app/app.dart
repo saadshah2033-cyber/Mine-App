@@ -41,7 +41,7 @@ class _LifeVaultAppState extends State<LifeVaultApp> with WidgetsBindingObserver
       listenable: AppDeps.settings,
       builder: (context, _) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'LifeVault',
+        title: 'Mine',
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         themeMode: AppDeps.settings.themeMode,
